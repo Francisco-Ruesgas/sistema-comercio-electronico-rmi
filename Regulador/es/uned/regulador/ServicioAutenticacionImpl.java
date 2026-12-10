@@ -38,4 +38,11 @@ public class ServicioAutenticacionImpl implements ServicioAutenticacionInterface
 	private static int asignarId() {
 		return ++lastId;
 	}
+
+	public void showUsers() {
+	    for (Map.Entry<String, Integer> entrada : nombre_id.entrySet()) {
+	        System.out.println("Nombre: " + entrada.getKey()
+	                + " | ID: " + entrada.getValue());
+	    }
+	}
 }

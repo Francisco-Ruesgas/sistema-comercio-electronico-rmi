@@ -24,6 +24,8 @@ public class Regulador {
 		System.out.println("Servicio de autenticación listo.");
 		registry.rebind("Mercancias", mercanciasRemoto);
 		System.out.println("Servicio de mercancias listo.");
+		System.in.read();
+		autenticador.showUsers();
 		registry.unbind("Autenticador");
 		registry.unbind("Mercancias");
 		UnicastRemoteObject.unexportObject(autenticador, true);
