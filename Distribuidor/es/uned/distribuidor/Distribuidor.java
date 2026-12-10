@@ -1,46 +1,50 @@
 package es.uned.distribuidor;
 
 import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
-import java.util.Scanner;
 
-import es.uned.common.Oferta;
-import es.uned.common.ServicioAutenticacionInterface;
-import es.uned.common.ServicioMercanciasInterface;
+import es.uned.common.GUI;
+import es.uned.usuario.Usuario;
 
-public class Distribuidor {
-
-	public static int id = 0;
-	private static ServicioAutenticacionInterface autenticador;
-	private static ServicioMercanciasInterface mercancias;
+public class Distribuidor extends Usuario {
 	
 	public static void main(String[] args) throws Exception {
-		Registry registry = LocateRegistry.getRegistry();
-		autenticador = (ServicioAutenticacionInterface)registry.lookup("Autenticador");
-		mercancias = (ServicioMercanciasInterface)registry.lookup("Mercancias");
+		tipo = "distribuidor";
+		inicializar();
+		guiAutenticar();
+		guiDistribuidor();
+	}
+
+	private static void guiDistribuidor() throws RemoteException {
+		int opcion = 0;
 		
-		Scanner teclado = new Scanner(System.in);
-		System.out.println("Introduce el nombre de empresa: ");
-		String nombre = teclado.nextLine();
-		registrarse(nombre);
-		System.out.println("Introduce el tipo de mercancia: ");
-		String tipo = teclado.nextLine();
-		System.out.println("Introduce el tipo de mercancia: ");
-		Float precio = Float.parseFloat(teclado.nextLine());
-		System.out.println("Introduce el tipo de mercancia: ");
-		Float kilos = Float.parseFloat(teclado.nextLine());
-		registrarOferta(new Oferta(tipo, precio, kilos));
-		teclado.close();
+		do {
+			opcion = GUI.menu("Menú principal:", 
+							   new String[]{ "Introducir oferta.",
+									   		 "Quitar oferta.",
+									   		 "Mostrar ventas.",
+									   		 "Darse de baja en el sistema.",
+									   		 "Salir" });
+			switch (opcion) {
+			case 1: introducirOferta(); break;
+			case 2: quitarOferta(); break;
+			case 3: mostrarVentas(); break;
+			case 4: realizarBaja(); break;
+			}
+		} while (opcion != 5);
 	}
-	
-	private static void registrarse(String nombre) throws RemoteException {
-		id = autenticador.registrar(nombre);
-		System.out.println("Su id es: " + id);
+
+	private static void introducirOferta() {
+		// TODO Auto-generated method stub
+		
 	}
-	
-	private static void registrarOferta(Oferta oferta) throws RemoteException {
-		mercancias.registarOferta(id, oferta);
-		System.out.println("Hasta aqui bien, no se sabe si se ha publicado");
+
+	private static void quitarOferta() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private static void mostrarVentas() {
+		// TODO Auto-generated method stub
+		
 	}
 }

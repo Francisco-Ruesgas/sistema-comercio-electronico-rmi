@@ -1,41 +1,50 @@
 package es.uned.cliente;
 
 import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
-import java.util.Scanner;
 
-import es.uned.common.ServicioAutenticacionInterface;
-import es.uned.common.ServicioMercanciasInterface;
+import es.uned.common.GUI;
+import es.uned.usuario.Usuario;
 
-public class Cliente {
-	
-	private static int id = 0;
-	private static ServicioAutenticacionInterface autenticador;
-	private static ServicioMercanciasInterface mercancias;
+public class Cliente extends Usuario{
 	
 	public static void main(String[] args) throws Exception {
-		Registry registry = LocateRegistry.getRegistry();
-		autenticador = (ServicioAutenticacionInterface)registry.lookup("Autenticador");
-		mercancias = (ServicioMercanciasInterface)registry.lookup("Mercancias");
+		tipo = "cliente";
+		inicializar();
+		guiAutenticar();
+		guiCliente();
+	}
+	
+	private static void guiCliente() throws RemoteException {
+		int opcion = 0;
 		
-		Scanner teclado = new Scanner(System.in);
-		System.out.println("Introduce el nombre: ");
-		String nombre = teclado.nextLine();
-		registrarse(nombre);
-		System.out.println("Introduce el tipo de mercancia: ");
-		String tipo = teclado.nextLine();
-		registrarDemanda(tipo);
-		teclado.close();
+		do {
+			opcion = GUI.menu("Menú principal:", 
+							   new String[]{ "Introducir Demanda.",
+									   		 "Recibir ofertas.",
+									   		 "Comprar mercancía.",
+									   		 "Darse de baja en el sistema.",
+									   		 "Salir" });
+			switch (opcion) {
+			case 1: introducirDemanda(); break;
+			case 2: recibirOfertas(); break;
+			case 3: comprarMercancia(); break;
+			case 4: realizarBaja(); break;
+			}
+		} while (opcion != 5);
 	}
-	
-	private static void registrarse(String nombre) throws RemoteException {
-		id = autenticador.registrar(nombre);
-		System.out.println("Su id es: " + id);
+
+	private static void introducirDemanda() {
+		// TODO Auto-generated method stub
+		
 	}
-	
-	private static void registrarDemanda(String tipo) throws RemoteException {
-		mercancias.registrarDemanda(id, tipo);
-		System.out.println("Llamada a registrar demanada hecha, no sé si se habrá publicado.");
+
+	private static void recibirOfertas() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private static void comprarMercancia() {
+		// TODO Auto-generated method stub
+		
 	}
 }

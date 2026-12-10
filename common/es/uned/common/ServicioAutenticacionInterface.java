@@ -7,5 +7,5 @@ public interface ServicioAutenticacionInterface extends Remote {
 	
 	public int registrar(String nombre) throws RemoteException;
 	
-	public int autenticar(int id) throws RemoteException;
+	public int autenticar(String nombre) throws RemoteException;
 }

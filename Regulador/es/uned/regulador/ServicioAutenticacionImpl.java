@@ -26,11 +26,11 @@ public class ServicioAutenticacionImpl implements ServicioAutenticacionInterface
 	}
 
 	@Override
-	public int autenticar(int id) throws RemoteException {
-		if (!id_nombre.containsKey(id)) {
-			throw new RuntimeException("Id no válido");
+	public int autenticar(String nombre) throws RemoteException {
+		if (!nombre_id.containsKey(nombre)) {
+			throw new RuntimeException("Usuario no registrado");
 		}
-		return 0;
+		return nombre_id.get(nombre);
 	}
 
 	private static int lastId = new Random().nextInt();

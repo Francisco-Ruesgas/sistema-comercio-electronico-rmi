@@ -9,5 +9,6 @@
 	<classpathentry kind="src" path="common"/>
 	<classpathentry kind="src" path="Cliente"/>
 	<classpathentry kind="src" path="Distribuidor"/>
+	<classpathentry kind="src" path="Usuario"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
