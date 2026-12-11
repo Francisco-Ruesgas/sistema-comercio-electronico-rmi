@@ -5,7 +5,7 @@ import java.rmi.RemoteException;
 
 public interface ServicioDatosInterface extends Remote{
 
-	public int registrarUsuario() throws RemoteException;
+	public void registrarUsuario(Integer id, String nombre, String tipo) throws RemoteException;
 	
 	public void registrarOferta() throws RemoteException;
 	
